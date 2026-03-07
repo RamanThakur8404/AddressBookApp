@@ -1,0 +1,49 @@
+
+/.metadata/
+# =========================
+
+# Maven build folder
+
+# =========================
+
+target/
+
+# =========================
+
+# Logs
+
+# =========================
+
+*.log
+logs/
+
+# =========================
+
+# Compiled Java files
+
+# =========================
+
+*.class
+
+# =========================
+
+# Eclipse / STS files
+
+# =========================
+.metadata/
+.project
+.classpath
+.settings/
+.factorypath
+.springBeans
+.sts4-cache
+
+# =========================
+
+# OS generated files
+
+# =========================
+
+.DS_Store
+Thumbs.db
+desktop.ini
