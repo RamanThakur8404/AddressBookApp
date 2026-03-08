@@ -9,12 +9,8 @@ public class AddressBookMain {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		AddressBook addressBook = new AddressBook();
-		
-		System.out.println("Enter number of contacts:");
-        int n = sc.nextInt();
-        sc.nextLine();
-
-        for (int i = 0; i < n; i++) {
+		String choice="";
+		do{
         	
             System.out.println("Enter First Name:");
             String firstName = sc.nextLine();
@@ -43,7 +39,10 @@ public class AddressBookMain {
             Contact contact = new Contact(firstName, lastName, address, city, state, zip, phone, email);
 
             addressBook.addContact(contact);
-        }
+        
+            System.out.println("Do you want to add another contact ? (Yes/No):");
+            choice = sc.nextLine();
+		}while(choice.equalsIgnoreCase("yes"));
 
         System.out.println("\nContacts in Address Book:");
         addressBook.displayContacts();
@@ -61,5 +60,7 @@ public class AddressBookMain {
       
         System.out.println("\nContacts in Address Book:");
         addressBook.displayContacts();
+        
+        sc.close();
 	}
 }
