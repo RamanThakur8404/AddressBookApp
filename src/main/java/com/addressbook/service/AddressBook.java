@@ -19,6 +19,12 @@ public class AddressBook {
 	}
 
 	public void addContact(Contact contact){
+		boolean duplicate = contactList.stream().anyMatch(c -> c.getFirstName().equalsIgnoreCase(contact.getFirstName()) && c.getLastName().equalsIgnoreCase(contact.getLastName()));
+		if(duplicate) {
+			System.out.println("Contact already exits.");
+			return;
+		}	
+		else
 		contactList.add(contact);
 	}
 	
