@@ -19,6 +19,33 @@ public class AddressBookSystem {
 		}
 	}
 	
+	public boolean hasContacts() {
+
+        return addressBookMap.values().stream()
+                .anyMatch(book -> !book.getContactList().isEmpty());
+    }
+
+	
+	public void searchPersonByCity(String city) {
+		var results = addressBookMap.entrySet().stream().flatMap(entry -> entry.getValue().getContactList().stream().filter(contact -> contact.getCity().equalsIgnoreCase(city)).map(contact -> contact.getFirstName()+" "+contact.getLastName()+" found in "+ entry.getKey())).toList();
+		if(results.isEmpty()) {
+			results.forEach(System.out::println);
+		}
+		else {
+			System.out.println("No person found in city: " + city);
+		}
+	}
+	
+	public void searchPersonByState(String state) {
+		var results = addressBookMap.entrySet().stream().flatMap(entry -> entry.getValue().getContactList().stream().filter(contact -> contact.getState().equalsIgnoreCase(state)).map(contact -> contact.getFirstName()+" "+contact.getLastName()+" found in "+ entry.getKey())).toList();
+		if(results.isEmpty()) {
+			results.forEach(System.out::println);
+		}
+		else {
+			System.out.println("No person found in state: " + state);
+		}
+	}
+	
 	public void displayAddressBooks() {
 		if(addressBookMap.isEmpty()) {
 			System.out.println("No Address Book available.");

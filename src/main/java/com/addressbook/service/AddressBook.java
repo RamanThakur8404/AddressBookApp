@@ -18,6 +18,10 @@ public class AddressBook {
 		return name;
 	}
 
+	public List<Contact> getContactList() {
+		return contactList;
+	}
+	
 	public void addContact(Contact contact){
 		boolean duplicate = contactList.stream().anyMatch(c -> c.getFirstName().equalsIgnoreCase(contact.getFirstName()) && c.getLastName().equalsIgnoreCase(contact.getLastName()));
 		if(duplicate) {
@@ -27,7 +31,7 @@ public class AddressBook {
 		else
 		contactList.add(contact);
 	}
-	
+
 	public void updateContactByName(String name) {
 		for(int i=0;i<contactList.size();i++) {
 			if((contactList.get(i).getFirstName()+" "+contactList.get(i).getLastName()).equals(name)) {
@@ -65,6 +69,7 @@ public class AddressBook {
 	System.out.println("Contact not found");
 	}
 	
+
 	public void deleteContactByName(String name) {
 		for(int i=0; i< contactList.size(); i++) {
 			if((contactList.get(i).getFirstName()+" "+contactList.get(i).getLastName()).equals(name)) {

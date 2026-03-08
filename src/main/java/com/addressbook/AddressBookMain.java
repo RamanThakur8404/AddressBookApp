@@ -21,7 +21,9 @@ public class AddressBookMain {
 			    System.out.println("3 Delete Contact");
 			    System.out.println("4 Switch AddressBook");
 			    System.out.println("5 Display AddressBooks");
-			    System.out.println("6 Exit");
+			    System.out.println("6.Search Person by City");
+			    System.out.println("7.Search Person by State");
+			    System.out.println("8. Exit");
 
 			    System.out.println("Enter your choice:");
 			    int option = Integer.parseInt(sc.nextLine());
@@ -63,6 +65,11 @@ public class AddressBookMain {
 		        
 			    
 			    case 2:
+			    	if (addressBook == null) {
+                        System.out.println("Select AddressBook first.");
+                        break;
+                    }
+			    	
 			    	System.out.println("Enter the full name of contact that you want to update: ");
 			        String contactNameUpdate = sc.nextLine();
 			        
@@ -70,6 +77,11 @@ public class AddressBookMain {
 			        break;
 			        
 			    case 3:
+			    	if (addressBook == null) {
+                        System.out.println("Select AddressBook first.");
+                        break;
+                    }
+			    	
 			    	System.out.println("\nEnter the full name of contact you want to delete:");
 			        String nameToDelete = sc.nextLine();
 
@@ -89,6 +101,29 @@ public class AddressBookMain {
 			    	break;
 			    	
 			    case 6:
+			    	 if (!system.hasContacts()) {
+	                        System.out.println("No contacts available.");
+	                        break;
+	                    }
+			    	 
+			    	System.out.println("Enter the city name: ");
+			    	String searchCity = sc.nextLine();
+			    	system.searchPersonByCity(searchCity);
+			    	break;
+			    	
+			    case 7:
+			    	 if (!system.hasContacts()) {
+	                        System.out.println("No contacts available.");
+	                        break;
+	                    }
+			    	 
+			    	System.out.println("Enter the state name: ");
+			    	String searchState = sc.nextLine();
+			    	system.searchPersonByState(searchState);
+			    	break;
+			    	
+			    case 8:
+			    	
 			    	System.out.println("Exit");
 			    	sc.close();
 			    	return;
