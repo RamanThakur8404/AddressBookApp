@@ -8,7 +8,16 @@ import com.addressbook.model.Contact;
 
 public class AddressBook {
 	private List<Contact>contactList = new ArrayList<>();
+	private String name;
+
+	public AddressBook(String name) {
+		this.name = name;
+	}
 	
+	public String getName() {
+		return name;
+	}
+
 	public void addContact(Contact contact){
 		contactList.add(contact);
 	}
