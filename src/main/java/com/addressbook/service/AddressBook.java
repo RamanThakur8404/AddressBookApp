@@ -43,13 +43,22 @@ public class AddressBook {
 	            updateContact.setPhoneNumber(phone);
 	            updateContact.setZip(zip);
 	            
-	            
-				contactList.set(i,updateContact);
 				System.out.println("Contact updated Successfully");
 				return ;
 			}
 		}
 	System.out.println("Contact not found");
+	}
+	
+	public void deleteContactByName(String name) {
+		for(int i=0; i< contactList.size(); i++) {
+			if((contactList.get(i).getFirstName()+" "+contactList.get(i).getLastName()).equals(name)) {
+				contactList.remove(i);
+				System.out.println("Contact deleted Successfully");
+				return;
+			}
+		}
+		System.out.println("Contact not found");
 	}
 	
 	public void displayContacts() {

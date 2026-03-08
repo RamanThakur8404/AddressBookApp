@@ -52,6 +52,12 @@ public class AddressBookMain {
         String contactNameUpdate = sc.nextLine();
         
         addressBook.updateContactByName(contactNameUpdate);
+        
+        System.out.println("\nEnter the full name of contact you want to delete:");
+        String nameToDelete = sc.nextLine();
+
+        addressBook.deleteContactByName(nameToDelete);
+
       
         System.out.println("\nContacts in Address Book:");
         addressBook.displayContacts();
