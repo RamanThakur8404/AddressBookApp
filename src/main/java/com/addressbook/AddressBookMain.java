@@ -15,7 +15,7 @@ public class AddressBookMain {
         sc.nextLine();
 
         for (int i = 0; i < n; i++) {
-
+        	
             System.out.println("Enter First Name:");
             String firstName = sc.nextLine();
 
@@ -45,6 +45,14 @@ public class AddressBookMain {
             addressBook.addContact(contact);
         }
 
+        System.out.println("\nContacts in Address Book:");
+        addressBook.displayContacts();
+        
+        System.out.println("Enter the full name of contact that you want to update: ");
+        String contactNameUpdate = sc.nextLine();
+        
+        addressBook.updateContactByName(contactNameUpdate);
+      
         System.out.println("\nContacts in Address Book:");
         addressBook.displayContacts();
 	}
