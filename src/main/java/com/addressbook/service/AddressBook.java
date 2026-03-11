@@ -81,6 +81,52 @@ public class AddressBook {
 		System.out.println("Contact not found");
 	}
 	
+	public void sortContactsByName() {
+
+	    if(contactList.isEmpty()) {
+	        System.out.println("No contacts available.");
+	        return;
+	    }
+
+	    contactList.stream()
+	            .sorted((c1, c2) -> (c1.getFirstName() + c1.getLastName())
+	                    .compareToIgnoreCase(c2.getFirstName() + c2.getLastName()))
+	            .forEach(System.out::println);
+	}
+	
+	public void sortByCity() {
+	    if(contactList.isEmpty()) {
+	        System.out.println("No contacts available.");
+	        return;
+	    }
+
+	    contactList.stream()
+	            .sorted((c1,c2) -> c1.getCity().compareToIgnoreCase(c2.getCity()))
+	            .forEach(System.out::println);
+	}
+	
+	public void sortByState() {
+	    if(contactList.isEmpty()) {
+	        System.out.println("No contacts available.");
+	        return;
+	    }
+
+	    contactList.stream()
+	            .sorted((c1,c2) -> c1.getState().compareToIgnoreCase(c2.getState()))
+	            .forEach(System.out::println);
+	}
+	
+	public void sortByZip() {
+	    if(contactList.isEmpty()) {
+	        System.out.println("No contacts available.");
+	        return;
+	    }
+
+	    contactList.stream()
+	            .sorted((c1,c2) -> c1.getZip().compareTo(c2.getZip()))
+	            .forEach(System.out::println);
+	}
+	
 	public void displayContacts() {
 		for(Contact contact : contactList) {
 			System.out.println(contact);

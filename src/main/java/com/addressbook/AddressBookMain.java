@@ -27,7 +27,11 @@ public class AddressBookMain {
 			    System.out.println("9.View Person by State");
 			    System.out.println("10.Count Contacts by City");
 			    System.out.println("11.Count Contacts by State");
-			    System.out.println("12.Exit");
+			    System.out.println("12.Sort Contacts by Name");
+			    System.out.println("13. Sort by City");
+			    System.out.println("14. Sort by State");
+			    System.out.println("15. Sort by Zip");
+			    System.out.println("16.Exit");
 
 			    System.out.println("Enter your choice:");
 			    int option = Integer.parseInt(sc.nextLine());
@@ -165,6 +169,43 @@ public class AddressBookMain {
 			        system.countByState();
 			    	
 			    case 12:
+			    	  if(addressBook == null) {
+			    	        System.out.println("Select AddressBook first.");
+			    	        break;
+			    	    }
+
+			    	    addressBook.sortContactsByName();
+			    	    break;
+			    	
+			    case 13:
+			    	if(addressBook == null){
+			            System.out.println("Select AddressBook first.");
+			            break;
+			        }
+
+			        addressBook.sortByCity();
+			        break;
+
+			    	
+			    case 14:
+			    	if(addressBook == null){
+			            System.out.println("Select AddressBook first.");
+			            break;
+			        }
+
+			        addressBook.sortByState();
+			        break;
+			    	
+			    case 15:
+			    	if(addressBook == null){
+			            System.out.println("Select AddressBook first.");
+			            break;
+			        }
+
+			        addressBook.sortByZip();
+			        break;
+			    	
+			    case 16:
 			    	System.out.println("Exit");
 			    	sc.close();
 			    	return;
