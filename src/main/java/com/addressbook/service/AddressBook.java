@@ -1,6 +1,7 @@
 package com.addressbook.service;
 
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -8,6 +9,8 @@ import java.util.List;
 import java.util.Scanner;
 
 import com.addressbook.model.Contact;
+import com.opencsv.CSVReader;
+import com.opencsv.CSVWriter;
 
 public class AddressBook {
 	private List<Contact>contactList = new ArrayList<>();
@@ -156,6 +159,39 @@ public class AddressBook {
 	        System.out.println("Error reading file: " + e.getMessage());
 	    }
 	}
+	
+	public void writeContactsToCSV() {
+	    try (CSVWriter writer = new CSVWriter(new FileWriter("src/main/resources/data/contacts.csv"))) {
+	        for(Contact contact : contactList) {
+	            String[] data = {
+	                contact.getFirstName(),
+	                contact.getLastName(),
+	                contact.getAddress(),
+	                contact.getCity(),
+	                contact.getState(),
+	                contact.getZip(),
+	                contact.getPhoneNumber(),
+	                contact.getEmail()
+	            };
+	            writer.writeNext(data);
+	        }
+	        System.out.println("Contacts written to CSV successfully.");
+	    } catch (Exception e) {
+	        System.out.println("Error writing CSV: " + e.getMessage());
+	    }
+	}
+	
+	public void readContactsFromCSV() {
+	    try (CSVReader reader = new CSVReader(new FileReader("src/main/resources/data/contacts.csv"))) {
+	        String[] line;
+	        while((line = reader.readNext()) != null) {
+	        	System.out.println(String.join(",", line));
+	        }
+	    } catch (Exception e) {
+	        System.out.println("Error reading CSV: " + e.getMessage());
+	    }
+	}
+	
 	public void displayContacts() {
 		for(Contact contact : contactList) {
 			System.out.println(contact);

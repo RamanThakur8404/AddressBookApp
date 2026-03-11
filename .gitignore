@@ -37,7 +37,7 @@ logs/
 .factorypath
 .springBeans
 .sts4-cache
-src/main/resources/data/*.txt
+src/main/resources/data/
 
 # =========================
 
