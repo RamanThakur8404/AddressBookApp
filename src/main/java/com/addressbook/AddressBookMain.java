@@ -31,7 +31,9 @@ public class AddressBookMain {
 			    System.out.println("13. Sort by City");
 			    System.out.println("14. Sort by State");
 			    System.out.println("15. Sort by Zip");
-			    System.out.println("16.Exit");
+			    System.out.println("16. Write Contacts to File");
+			    System.out.println("17. Read Contacts from File");
+			    System.out.println("18.Exit");
 
 			    System.out.println("Enter your choice:");
 			    int option = Integer.parseInt(sc.nextLine());
@@ -206,6 +208,19 @@ public class AddressBookMain {
 			        break;
 			    	
 			    case 16:
+			    	 if(addressBook == null){
+			    	        System.out.println("Select AddressBook first.");
+			    	        break;
+			    	    }
+
+			    	    addressBook.writeContactsToFile();
+			    	    break;
+			    	
+			    case 17:
+			    	 addressBook.readContactsFromFile();
+			    	 break;
+			    	
+			    case 18:
 			    	System.out.println("Exit");
 			    	sc.close();
 			    	return;

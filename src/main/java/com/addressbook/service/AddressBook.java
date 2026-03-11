@@ -1,5 +1,8 @@
 package com.addressbook.service;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -127,6 +130,32 @@ public class AddressBook {
 	            .forEach(System.out::println);
 	}
 	
+	public void writeContactsToFile() {
+		try {
+	        FileWriter writer = new FileWriter("src/main/resources/data/contacts.txt");
+	        for(Contact contact : contactList) {
+	            writer.write(contact.toString() + "\n");
+	        }
+	        writer.close();
+	        System.out.println("Contacts written to file successfully.");
+	    } 
+		catch (IOException e) {
+	        System.out.println("Error writing to file: " + e.getMessage());
+	    }
+	}
+	
+	public void readContactsFromFile() {
+	    try {
+	        File file = new File("src/main/resources/data/contacts.txt");
+	        Scanner fileScanner = new Scanner(file);
+	        while(fileScanner.hasNextLine()) {
+	            System.out.println(fileScanner.nextLine());
+	        }
+	        fileScanner.close();
+	    } catch (IOException e) {
+	        System.out.println("Error reading file: " + e.getMessage());
+	    }
+	}
 	public void displayContacts() {
 		for(Contact contact : contactList) {
 			System.out.println(contact);
