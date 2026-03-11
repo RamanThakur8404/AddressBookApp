@@ -3,6 +3,8 @@ package com.addressbook.service;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import com.addressbook.model.Contact;
 
 public class AddressBookSystem {
@@ -91,6 +93,31 @@ public class AddressBookSystem {
                 System.out.println(contact.getFirstName() + " " + contact.getLastName())
         );
     }
+    
+//    UC10
+    public void countByCity() {
+        var cityCount = addressBookMap.values().stream()
+                .flatMap(book -> book.getContactList().stream())
+                .collect(Collectors.groupingBy(
+                        Contact::getCity,
+                        Collectors.counting()
+                ));
+
+        cityCount.forEach((city,count) ->
+                System.out.println(city + " : " + count));
+    }
+    
+    public void countByState() {
+        var stateCount = addressBookMap.values().stream()
+                .flatMap(book -> book.getContactList().stream())
+                .collect(Collectors.groupingBy(
+                        Contact::getState,
+                        Collectors.counting()
+                ));
+
+        stateCount.forEach((state,count) ->
+                System.out.println(state + " : " + count));
+    }  
 	
 	public void displayAddressBooks() {
 		if(addressBookMap.isEmpty()) {
