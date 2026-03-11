@@ -1,9 +1,15 @@
 package com.addressbook.service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import com.addressbook.model.Contact;
 
 public class AddressBookSystem {
 	private HashMap<String,AddressBook>addressBookMap = new HashMap<>();
+	// UC9
+	private HashMap<String, List<Contact>> cityMap = new HashMap<>();
+	private HashMap<String, List<Contact>> stateMap = new HashMap<>();
 	
 	public AddressBook getOrCreateAddressBook(String bookName) {
 		AddressBook book = addressBookMap.get(bookName);
@@ -45,6 +51,46 @@ public class AddressBookSystem {
 			System.out.println("No person found in state: " + state);
 		}
 	}
+	
+	public void generateCityStateDictionary() {
+		cityMap.clear();
+		stateMap.clear();
+		
+		addressBookMap.values().forEach(book -> {
+			book.getContactList().forEach(contact -> {
+				cityMap.computeIfAbsent(contact.getCity(), k -> new ArrayList<>()).add(contact);
+				
+				stateMap.computeIfAbsent(contact.getState(), k -> new ArrayList<>()).add(contact);
+			});
+		});
+	}
+	
+	public void viewPersonsByCity(String city) {
+        List<Contact> persons = cityMap.get(city);
+
+        if(persons == null || persons.isEmpty()) {
+            System.out.println("No persons found in city: " + city);
+            return;
+        }
+
+        persons.forEach(contact ->
+                System.out.println(contact.getFirstName() + " " + contact.getLastName())
+        );
+    }
+
+
+    public void viewPersonsByState(String state) {
+        List<Contact> persons = stateMap.get(state);
+
+        if(persons == null || persons.isEmpty()) {
+            System.out.println("No persons found in state: " + state);
+            return;
+        }
+
+        persons.forEach(contact ->
+                System.out.println(contact.getFirstName() + " " + contact.getLastName())
+        );
+    }
 	
 	public void displayAddressBooks() {
 		if(addressBookMap.isEmpty()) {

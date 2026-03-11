@@ -22,8 +22,10 @@ public class AddressBookMain {
 			    System.out.println("4 Switch AddressBook");
 			    System.out.println("5 Display AddressBooks");
 			    System.out.println("6.Search Person by City");
-			    System.out.println("7.Search Person by State");
-			    System.out.println("8. Exit");
+			    System.out.println("7.Search Person by State");			    
+			    System.out.println("8.View Person by City");
+			    System.out.println("9.View Person by State");
+			    System.out.println("10. Exit");
 
 			    System.out.println("Enter your choice:");
 			    int option = Integer.parseInt(sc.nextLine());
@@ -123,7 +125,26 @@ public class AddressBookMain {
 			    	break;
 			    	
 			    case 8:
-			    	
+
+			        system.generateCityStateDictionary();
+
+			        System.out.println("Enter city:");
+			        String viewCity = sc.nextLine();
+
+			        system.viewPersonsByCity(viewCity);
+
+			        break;
+
+			    case 9:
+			        system.generateCityStateDictionary();
+
+			        System.out.println("Enter state:");
+			        String viewState = sc.nextLine();
+
+			        system.viewPersonsByState(viewState);
+
+			        break; 
+			    case 10:
 			    	System.out.println("Exit");
 			    	sc.close();
 			    	return;
