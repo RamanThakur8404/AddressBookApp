@@ -25,7 +25,9 @@ public class AddressBookMain {
 			    System.out.println("7.Search Person by State");			    
 			    System.out.println("8.View Person by City");
 			    System.out.println("9.View Person by State");
-			    System.out.println("10. Exit");
+			    System.out.println("10.Count Contacts by City");
+			    System.out.println("11.Count Contacts by State");
+			    System.out.println("12.Exit");
 
 			    System.out.println("Enter your choice:");
 			    int option = Integer.parseInt(sc.nextLine());
@@ -144,7 +146,25 @@ public class AddressBookMain {
 			        system.viewPersonsByState(viewState);
 
 			        break; 
+			        
 			    case 10:
+			    	if (!system.hasContacts()) {
+			            System.out.println("No contacts available.");
+			            break;
+			        }
+
+			        system.countByCity();
+			        break;
+			        
+			    case 11:
+			    	if (!system.hasContacts()) {
+			            System.out.println("No contacts available.");
+			            break;
+			        }
+
+			        system.countByState();
+			    	
+			    case 12:
 			    	System.out.println("Exit");
 			    	sc.close();
 			    	return;
